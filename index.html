@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мозговой штурм</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <header class="top-bar">
+            <h1>Мозговой штурм 💡</h1>
+
+            <div class="tabs-container">
+                <div class="tabs-scroll" id="tabs-container">
+                    <!-- Tabs will be rendered here -->
+                </div>
+                <button id="add-team-btn" class="add-team-btn" title="Добавить команду">+</button>
+            </div>
+        </header>
+
+        <main class="active-team-view">
+            <div class="timer-section">
+                <div class="timer-display" id="timer-display">01:00</div>
+                <div class="timer-controls">
+                    <button id="start-btn" class="action-btn start-btn">🚀 Начать штурм</button>
+                    <button id="stop-btn" class="action-btn stop-btn hidden">🛑 Завершить</button>
+
+                    <div class="time-settings">
+                        <label for="time-input">Время (сек):</label>
+                        <input type="number" id="time-input" value="60" min="10" max="600">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-section hidden" id="input-section">
+                <div class="input-group">
+                    <input type="text" id="word-input" class="word-input" placeholder="Введите идею..."
+                        autocomplete="off">
+                    <button id="add-word-btn" class="add-word-btn">Добавить</button>
+                </div>
+                <div class="status-message" id="status-message">Таймер запущен! Предлагайте идеи.</div>
+            </div>
+
+            <div class="cloud-container" id="cloud-container">
+                <!-- Word cloud for active team will be here -->
+                <div class="placeholder-text" id="cloud-placeholder">Нажмите "Начать штурм", чтобы добавить идеи</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for new team -->
+    <div class="modal-overlay hidden" id="team-modal">
+        <div class="modal-content">
+            <h2>Новая команда</h2>
+            <input type="text" id="new-team-name" placeholder="Название команды..." autocomplete="off">
+            <div class="modal-actions">
+                <button id="cancel-team-btn" class="secondary-btn">Отмена</button>
+                <button id="save-team-btn" class="primary-btn">Создать</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
